@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank End State &amp; KPIs — Post-Engagement Target</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --blue: #1a4b8c;
+      --accent: #c9a227;
+      --green: #059669;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, var(--green) 50%, #0b1f3a 100%);
+      color: #fff;
+      padding: 3rem 2rem;
+    }
+    .hero-inner, .container { max-width: 1100px; margin: 0 auto; }
+    .hero h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .hero .subtitle { opacity: 0.9; font-size: 1.05rem; max-width: 820px; }
+    .meta-bar {
+      display: flex; flex-wrap: wrap; gap: 1.5rem;
+      margin-top: 1.5rem; font-size: 0.9rem;
+    }
+    .meta-bar span { background: rgba(255,255,255,0.15); padding: 0.35rem 0.85rem; border-radius: 4px; }
+    .container { padding: 2rem 1.5rem 4rem; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    h2 {
+      color: var(--navy);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--accent);
+      display: inline-block;
+    }
+    h3 { color: var(--blue); font-size: 1.05rem; margin: 1.25rem 0 0.6rem; }
+    p, li { margin-bottom: 0.5rem; }
+    ul { padding-left: 1.25rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.88rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--navy); color: #fff; font-weight: 600; white-space: nowrap; }
+    tr:nth-child(even) { background: #f8fafc; }
+    .kpi-status {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+    .status-red { background: #ef4444; }
+    .status-amber { background: #f59e0b; }
+    .status-green { background: #22c55e; }
+    .vision-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .vision-card {
+      background: linear-gradient(180deg, #f0fdf4 0%, #fff 100%);
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .vision-card .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .vision-card h4 { color: #065f46; font-size: 0.95rem; margin-bottom: 0.35rem; }
+    .vision-card p { font-size: 0.82rem; color: var(--muted); margin: 0; }
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 0.35rem;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--green), #34d399);
+    }
+    .target { color: var(--green); font-weight: 700; }
+    .baseline { color: #b91c1c; font-weight: 600; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .maturity-ladder {
+      display: flex;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .maturity-step {
+      flex: 1;
+      text-align: center;
+      padding: 0.75rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .maturity-current { background: #fee2e2; color: #b91c1c; border: 2px solid #fca5a5; }
+    .maturity-interim { background: #fef3c7; color: #b45309; border: 2px solid #fcd34d; }
+    .maturity-target { background: #d1fae5; color: #065f46; border: 2px solid #6ee7b7; }
+    .scorecard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .score-pill {
+      background: var(--navy);
+      color: #fff;
+      padding: 0.5rem 1.25rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+    .score-pill strong { color: var(--accent); font-size: 1.2rem; }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 900px) {
+      .vision-grid { grid-template-columns: 1fr 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 500px) {
+      .vision-grid { grid-template-columns: 1fr; }
+      .maturity-ladder { flex-direction: column; }
+    }
+    @media print {
+      body { background: #fff; }
+      section { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Bank End State &amp; KPIs — Post-Engagement</h1>
+    <p class="subtitle">Target operating state, maturity progression, and key performance indicators following the consulting engagement and 36-month transformation programme.</p>
+    <div class="meta-bar">
+      <span>Document: ENDSTATE-KPI-v1.0</span>
+      <span>Horizon: 36 Months Post-Engagement</span>
+      <span>Classification: Confidential</span>
+      <span>Date: July 2026</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Vision -->
+  <section id="vision">
+    <h2>1. End-State Vision</h2>
+    <p>Following successful execution of the transformation roadmap, the bank will achieve a <strong>Level 4 — Optimised</strong> maturity across core domains, positioning it as a competitive, resilient, and customer-centric financial institution.</p>
+
+    <div class="vision-grid">
+      <div class="vision-card">
+        <div class="icon">🛡️</div>
+        <h4>Risk-Resilient</h4>
+        <p>Proactive risk management with operationalised appetite and zero critical findings</p>
+      </div>
+      <div class="vision-card">
+        <div class="icon">📱</div>
+        <h4>Digital-First</h4>
+        <p>&gt;70% transactions via digital; seamless omnichannel customer journeys</p>
+      </div>
+      <div class="vision-card">
+        <div class="icon">⚙️</div>
+        <h4>Operationally Excellent</h4>
+        <p>Automated, straight-through processing with minimal manual intervention</p>
+      </div>
+      <div class="vision-card">
+        <div class="icon">📊</div>
+        <h4>Data-Driven</h4>
+        <p>Enterprise analytics enabling real-time decision-making at all levels</p>
+      </div>
+    </div>
+
+    <h3>Enterprise Maturity Progression</h3>
+    <div class="maturity-ladder">
+      <div class="maturity-step maturity-current">Current<br>Level 2 — Developing</div>
+      <div class="maturity-step maturity-interim">12 Months<br>Level 3 — Defined</div>
+      <div class="maturity-step maturity-interim">24 Months<br>Level 3+ — Managed</div>
+      <div class="maturity-step maturity-target">36 Months<br>Level 4 — Optimised</div>
+    </div>
+  </section>
+
+  <!-- Target Operating Model -->
+  <section id="tom">
+    <h2>2. Target Operating Model — End State</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Organisation &amp; Governance</h3>
+        <ul>
+          <li>Clear three lines of defence with documented accountability</li>
+          <li>Agile portfolio management office governing transformation</li>
+          <li>Board receives predictive risk dashboards monthly</li>
+          <li>Cross-functional product squads for digital initiatives</li>
+          <li>Centres of excellence for risk, data, and technology</li>
+        </ul>
+        <h3>Technology Architecture</h3>
+        <ul>
+          <li>Core banking on supported, cloud-ready platform</li>
+          <li>API gateway enabling open banking partnerships</li>
+          <li>Event-driven integration layer replacing point-to-point</li>
+          <li>Enterprise data lakehouse with governed self-service analytics</li>
+          <li>DevSecOps pipeline with automated security scanning</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Customer &amp; Channels</h3>
+        <ul>
+          <li>Unified customer profile across all touchpoints</li>
+          <li>Digital onboarding in &lt;10 minutes with video KYC</li>
+          <li>AI-powered personalisation and proactive service</li>
+          <li>Branch network optimised to advisory and complex sales</li>
+          <li>Contact centre integrated with CRM and knowledge base</li>
+        </ul>
+        <h3>Risk &amp; Compliance</h3>
+        <ul>
+          <li>Automated regulatory obligation tracking and alerting</li>
+          <li>AI-enhanced AML transaction monitoring (&lt;60% false positives)</li>
+          <li>Continuous control monitoring across critical processes</li>
+          <li>Quarterly ICAAP/ILAAP with board-approved scenarios</li>
+          <li>Privacy-by-design embedded in all product development</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Master KPI Scorecard -->
+  <section id="scorecard">
+    <h2>3. Master KPI Scorecard</h2>
+    <div class="scorecard-header">
+      <p>Balanced scorecard across financial, customer, operational, risk, and people dimensions.</p>
+      <div class="score-pill">Target Composite Score: <strong>85/100</strong> (from baseline 52/100)</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Perspective</th>
+          <th>KPI</th>
+          <th>Baseline (Current)</th>
+          <th>12-Mo Target</th>
+          <th>24-Mo Target</th>
+          <th>36-Mo End State</th>
+          <th>Owner</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Financial -->
+        <tr>
+          <td rowspan="5"><strong>Financial</strong></td>
+          <td>Return on Equity (ROE)</td>
+          <td class="baseline">8.2%</td>
+          <td>9.5%</td>
+          <td>11.0%</td>
+          <td class="target">≥12.0%</td>
+          <td>CFO</td>
+        </tr>
+        <tr>
+          <td>Cost-to-Income Ratio</td>
+          <td class="baseline">62%</td>
+          <td>58%</td>
+          <td>54%</td>
+          <td class="target">≤50%</td>
+          <td>CFO</td>
+        </tr>
+        <tr>
+          <td>Net Interest Margin (NIM)</td>
+          <td class="baseline">2.8%</td>
+          <td>3.0%</td>
+          <td>3.1%</td>
+          <td class="target">≥3.2%</td>
+          <td>CFO</td>
+        </tr>
+        <tr>
+          <td>Gross NPA Ratio</td>
+          <td class="baseline">4.8%</td>
+          <td>3.8%</td>
+          <td>3.0%</td>
+          <td class="target">≤2.5%</td>
+          <td>CRO</td>
+        </tr>
+        <tr>
+          <td>Cost of Risk</td>
+          <td class="baseline">1.6%</td>
+          <td>1.3%</td>
+          <td>1.1%</td>
+          <td class="target">≤0.9%</td>
+          <td>CRO</td>
+        </tr>
+        <!-- Customer -->
+        <tr>
+          <td rowspan="4"><strong>Customer</strong></td>
+          <td>Net Promoter Score (NPS)</td>
+          <td class="baseline">+18</td>
+          <td>+28</td>
+          <td>+35</td>
+          <td class="target">≥+40</td>
+          <td>Head of CX</td>
+        </tr>
+        <tr>
+          <td>Digital Active User Rate</td>
+          <td class="baseline">42%</td>
+          <td>52%</td>
+          <td>62%</td>
+          <td class="target">≥70%</td>
+          <td>Head of Digital</td>
+        </tr>
+        <tr>
+          <td>Digital Onboarding Completion</td>
+          <td class="baseline">62%</td>
+          <td>72%</td>
+          <td>78%</td>
+          <td class="target">≥80%</td>
+          <td>Head of Digital</td>
+        </tr>
+        <tr>
+          <td>Customer Complaint Resolution (days)</td>
+          <td class="baseline">12</td>
+          <td>8</td>
+          <td>5</td>
+          <td class="target">≤3</td>
+          <td>Head of CX</td>
+        </tr>
+        <!-- Operational -->
+        <tr>
+          <td rowspan="5"><strong>Operational</strong></td>
+          <td>Straight-Through Processing Rate</td>
+          <td class="baseline">78%</td>
+          <td>85%</td>
+          <td>91%</td>
+          <td class="target">≥95%</td>
+          <td>COO</td>
+        </tr>
+        <tr>
+          <td>Settlement Exception Rate</td>
+          <td class="baseline">12%</td>
+          <td>7%</td>
+          <td>3%</td>
+          <td class="target">≤1%</td>
+          <td>COO</td>
+        </tr>
+        <tr>
+          <td>Month-End Close (business days)</td>
+          <td class="baseline">12</td>
+          <td>8</td>
+          <td>6</td>
+          <td class="target">≤5</td>
+          <td>CFO</td>
+        </tr>
+        <tr>
+          <td>System Availability (core banking)</td>
+          <td class="baseline">99.2%</td>
+          <td>99.5%</td>
+          <td>99.7%</td>
+          <td class="target">≥99.9%</td>
+          <td>CIO</td>
+        </tr>
+        <tr>
+          <td>Branch Cost-to-Income</td>
+          <td class="baseline">68%</td>
+          <td>62%</td>
+          <td>56%</td>
+          <td class="target">≤52%</td>
+          <td>Head of Retail</td>
+        </tr>
+        <!-- Risk & Compliance -->
+        <tr>
+          <td rowspan="5"><strong>Risk &amp; Compliance</strong></td>
+          <td>Critical Regulatory Findings (open)</td>
+          <td class="baseline">7</td>
+          <td>3</td>
+          <td>1</td>
+          <td class="target">0</td>
+          <td>CCO</td>
+        </tr>
+        <tr>
+          <td>AML Alert Clearance SLA (&lt;48 hrs)</td>
+          <td class="baseline">62%</td>
+          <td>78%</td>
+          <td>90%</td>
+          <td class="target">≥95%</td>
+          <td>MLRO</td>
+        </tr>
+        <tr>
+          <td>AML False Positive Rate</td>
+          <td class="baseline">95%</td>
+          <td>80%</td>
+          <td>68%</td>
+          <td class="target">≤60%</td>
+          <td>MLRO</td>
+        </tr>
+        <tr>
+          <td>DR Test — RTO Achievement</td>
+          <td class="baseline">Failed</td>
+          <td>Partial</td>
+          <td>Pass</td>
+          <td class="target">Pass (quarterly)</td>
+          <td>CIO</td>
+        </tr>
+        <tr>
+          <td>Control Testing — Pass Rate</td>
+          <td class="baseline">71%</td>
+          <td>82%</td>
+          <td>90%</td>
+          <td class="target">≥95%</td>
+          <td>CRO</td>
+        </tr>
+        <!-- Technology & Data -->
+        <tr>
+          <td rowspan="4"><strong>Technology &amp; Data</strong></td>
+          <td>MFA Coverage (privileged accounts)</td>
+          <td class="baseline">92%</td>
+          <td>98%</td>
+          <td>100%</td>
+          <td class="target">100%</td>
+          <td>CISO</td>
+        </tr>
+        <tr>
+          <td>Critical Patch Compliance (30 days)</td>
+          <td class="baseline">45%</td>
+          <td>70%</td>
+          <td>85%</td>
+          <td class="target">≥95%</td>
+          <td>CISO</td>
+        </tr>
+        <tr>
+          <td>Customer Data Quality Score</td>
+          <td class="baseline">86%</td>
+          <td>92%</td>
+          <td>96%</td>
+          <td class="target">≥98%</td>
+          <td>CDO</td>
+        </tr>
+        <tr>
+          <td>Mobile App Crash Rate</td>
+          <td class="baseline">2.1%</td>
+          <td>1.0%</td>
+          <td>0.5%</td>
+          <td class="target">≤0.3%</td>
+          <td>CIO</td>
+        </tr>
+        <!-- People -->
+        <tr>
+          <td rowspan="3"><strong>People</strong></td>
+          <td>Critical Role Vacancy Rate</td>
+          <td class="baseline">18%</td>
+          <td>12%</td>
+          <td>7%</td>
+          <td class="target">≤5%</td>
+          <td>CHRO</td>
+        </tr>
+        <tr>
+          <td>Succession Coverage (critical roles)</td>
+          <td class="baseline">30%</td>
+          <td>55%</td>
+          <td>75%</td>
+          <td class="target">≥90%</td>
+          <td>CHRO</td>
+        </tr>
+        <tr>
+          <td>Employee Engagement Score</td>
+          <td class="baseline">58%</td>
+          <td>65%</td>
+          <td>72%</td>
+          <td class="target">≥75%</td>
+          <td>CHRO</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Domain KPI Detail -->
+  <section id="domain-detail">
+    <h2>4. Domain-Level End-State Outcomes</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Domain</th>
+          <th>Current Issues Resolved</th>
+          <th>End-State Capability</th>
+          <th>Primary KPI</th>
+          <th>Target</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Governance</strong></td>
+          <td>Reactive board MI, unclear decision rights</td>
+          <td>Predictive dashboards; delegated authority matrix</td>
+          <td>Board decision cycle time</td>
+          <td class="target">≤5 days</td>
+        </tr>
+        <tr>
+          <td><strong>ERM</strong></td>
+          <td>Risk appetite not operationalised</td>
+          <td>Automated limit monitoring; culture embedded</td>
+          <td>Limit breach resolution time</td>
+          <td class="target">≤24 hours</td>
+        </tr>
+        <tr>
+          <td><strong>Compliance</strong></td>
+          <td>Ad hoc regulatory tracking</td>
+          <td>RegTech platform with obligation lifecycle</td>
+          <td>Regulatory breach count</td>
+          <td class="target">0 material</td>
+        </tr>
+        <tr>
+          <td><strong>AML/CFT</strong></td>
+          <td>Alert backlog, high false positives</td>
+          <td>AI-enhanced TM; adequate analyst capacity</td>
+          <td>Alert clearance within SLA</td>
+          <td class="target">≥95%</td>
+        </tr>
+        <tr>
+          <td><strong>Credit</strong></td>
+          <td>Rising NPAs, weak early warning</td>
+          <td>Automated portfolio analytics; proactive workouts</td>
+          <td>Gross NPA ratio</td>
+          <td class="target">≤2.5%</td>
+        </tr>
+        <tr>
+          <td><strong>Operations</strong></td>
+          <td>Manual reconciliation, settlement delays</td>
+          <td>End-to-end automation; exception workflow</td>
+          <td>STP rate</td>
+          <td class="target">≥95%</td>
+        </tr>
+        <tr>
+          <td><strong>Technology</strong></td>
+          <td>Unsupported core; technical debt</td>
+          <td>Modernised platform; API-first architecture</td>
+          <td>Platform availability</td>
+          <td class="target">≥99.9%</td>
+        </tr>
+        <tr>
+          <td><strong>Cybersecurity</strong></td>
+          <td>IAM gaps; no MFA on all accounts</td>
+          <td>Zero-trust model; continuous monitoring</td>
+          <td>Critical vulnerabilities (open &gt;30d)</td>
+          <td class="target">0</td>
+        </tr>
+        <tr>
+          <td><strong>Data</strong></td>
+          <td>No single customer view; poor quality</td>
+          <td>MDM golden source; governed analytics</td>
+          <td>Data quality score</td>
+          <td class="target">≥98%</td>
+        </tr>
+        <tr>
+          <td><strong>Digital</strong></td>
+          <td>High crash rate; onboarding drop-off</td>
+          <td>Seamless omnichannel; AI personalisation</td>
+          <td>Digital active users</td>
+          <td class="target">≥70%</td>
+        </tr>
+        <tr>
+          <td><strong>Finance</strong></td>
+          <td>Slow close; manual journals</td>
+          <td>Automated close; integrated sub-ledgers</td>
+          <td>Close cycle (days)</td>
+          <td class="target">≤5</td>
+        </tr>
+        <tr>
+          <td><strong>HR</strong></td>
+          <td>High vacancy; weak succession</td>
+          <td>Talent pipeline; competitive compensation</td>
+          <td>Critical vacancy rate</td>
+          <td class="target">≤5%</td>
+        </tr>
+        <tr>
+          <td><strong>Vendor/TPRM</strong></td>
+          <td>Outdated due diligence; concentration</td>
+          <td>Continuous vendor monitoring; diversification</td>
+          <td>Critical vendor DD currency</td>
+          <td class="target">100%</td>
+        </tr>
+        <tr>
+          <td><strong>Resilience</strong></td>
+          <td>Untested DR; missed RTO</td>
+          <td>Quarterly tested failover; documented runbooks</td>
+          <td>DR test pass rate</td>
+          <td class="target">100%</td>
+        </tr>
+        <tr>
+          <td><strong>Branch Network</strong></td>
+          <td>Unprofitable branches; high cost</td>
+          <td>Optimised network; advisory-focused</td>
+          <td>Branch cost-to-income</td>
+          <td class="target">≤52%</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Benefits -->
+  <section id="benefits">
+    <h2>5. Quantified Benefits — End State</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Benefit Category</th>
+          <th>Annual Value (Year 3)</th>
+          <th>Key Drivers</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cost Reduction</td>
+          <td class="target">₹180–220 Cr</td>
+          <td>Branch optimisation, automation, vendor renegotiation, cloud migration</td>
+        </tr>
+        <tr>
+          <td>Revenue Uplift</td>
+          <td class="target">₹120–150 Cr</td>
+          <td>Digital cross-sell, improved retention, faster product launch</td>
+        </tr>
+        <tr>
+          <td>Risk &amp; Provisioning Savings</td>
+          <td class="target">₹90–110 Cr</td>
+          <td>NPA reduction, lower fraud losses, reduced regulatory penalties</td>
+        </tr>
+        <tr>
+          <td>Productivity Gains</td>
+          <td class="target">₹60–80 Cr</td>
+          <td>STP automation, faster close, reduced manual rework</td>
+        </tr>
+        <tr>
+          <td><strong>Total Annual Run-Rate Benefit</strong></td>
+          <td><strong>₹450–560 Cr</strong></td>
+          <td>ROI on transformation investment: 2.8–3.5x over 36 months</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Measurement -->
+  <section id="measurement">
+    <h2>6. KPI Governance &amp; Measurement Cadence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Forum</th>
+          <th>Cadence</th>
+          <th>KPI Scope</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Board Risk &amp; Audit Committee</td>
+          <td>Quarterly</td>
+          <td>Risk, compliance, regulatory KPIs</td>
+          <td>Escalate red-status KPIs; approve remediation funding</td>
+        </tr>
+        <tr>
+          <td>Executive Committee</td>
+          <td>Monthly</td>
+          <td>Full balanced scorecard</td>
+          <td>Review trends; assign accountability for off-track KPIs</td>
+        </tr>
+        <tr>
+          <td>Transformation PMO</td>
+          <td>Bi-weekly</td>
+          <td>Initiative-linked leading indicators</td>
+          <td>Track initiative delivery; adjust priorities</td>
+        </tr>
+        <tr>
+          <td>Domain SteerCos</td>
+          <td>Monthly</td>
+          <td>Domain-specific operational KPIs</td>
+          <td>Root-cause analysis; continuous improvement</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Traffic-Light Thresholds</h3>
+    <ul>
+      <li><span class="kpi-status status-green"></span> <strong>Green:</strong> At or above target, or within 5% tolerance</li>
+      <li><span class="kpi-status status-amber"></span> <strong>Amber:</strong> 5–15% below target; corrective action plan required within 30 days</li>
+      <li><span class="kpi-status status-red"></span> <strong>Red:</strong> &gt;15% below target; escalated to ExCo within 7 days</li>
+    </ul>
+  </section>
+
+  <!-- Initiative Mapping -->
+  <section id="initiatives">
+    <h2>7. Key Initiatives Enabling End State</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Initiative</th>
+          <th>Timeline</th>
+          <th>KPIs Impacted</th>
+          <th>Investment</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Core Banking Modernisation</td>
+          <td>M1–M24</td>
+          <td>STP, availability, close cycle, NPA</td>
+          <td>High</td>
+        </tr>
+        <tr>
+          <td>AML Platform Upgrade &amp; AI Rules</td>
+          <td>M1–M12</td>
+          <td>AML SLA, false positive rate, regulatory findings</td>
+          <td>Medium</td>
+        </tr>
+        <tr>
+          <td>Enterprise Data &amp; MDM Programme</td>
+          <td>M3–M18</td>
+          <td>Data quality, NPS, digital onboarding</td>
+          <td>Medium</td>
+        </tr>
+        <tr>
+          <td>Digital Channel Rebuild</td>
+          <td>M1–M15</td>
+          <td>Digital users, NPS, crash rate, onboarding</td>
+          <td>Medium</td>
+        </tr>
+        <tr>
+          <td>Zero-Trust Security Programme</td>
+          <td>M1–M12</td>
+          <td>MFA, patch compliance, vulnerabilities</td>
+          <td>Medium</td>
+        </tr>
+        <tr>
+          <td>Branch Network Optimisation</td>
+          <td>M6–M30</td>
+          <td>Branch cost-to-income, cost-to-income ratio</td>
+          <td>Low</td>
+        </tr>
+        <tr>
+          <td>Finance Automation &amp; Close Acceleration</td>
+          <td>M3–M12</td>
+          <td>Close cycle, cost-to-income</td>
+          <td>Low</td>
+        </tr>
+        <tr>
+          <td>Talent &amp; Succession Programme</td>
+          <td>M1–M36</td>
+          <td>Vacancy rate, succession, engagement</td>
+          <td>Medium</td>
+        </tr>
+        <tr>
+          <td>RegTech &amp; Compliance Automation</td>
+          <td>M3–M15</td>
+          <td>Regulatory findings, breach count</td>
+          <td>Medium</td>
+        </tr>
+        <tr>
+          <td>DR &amp; Resilience Enhancement</td>
+          <td>M1–M9</td>
+          <td>DR test pass, RTO achievement</td>
+          <td>Medium</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  Bank End State &amp; KPIs — Post-Engagement Target &nbsp;|&nbsp; Confidential &nbsp;|&nbsp; ENDSTATE-KPI-v1.0 &nbsp;|&nbsp; July 2026
+</footer>
+
+</body>
+</html>

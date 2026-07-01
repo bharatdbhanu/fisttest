@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Consulting Engagement — Scope of Work (Collated Final Input)</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --blue: #1a4b8c;
+      --accent: #c9a227;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --critical: #b91c1c;
+      --high: #c2410c;
+      --medium: #b45309;
+      --low: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #fff;
+      padding: 3rem 2rem;
+    }
+    .hero-inner, .container { max-width: 1100px; margin: 0 auto; }
+    .hero h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .hero .subtitle { opacity: 0.9; font-size: 1.05rem; max-width: 800px; }
+    .meta-bar {
+      display: flex; flex-wrap: wrap; gap: 1.5rem;
+      margin-top: 1.5rem; font-size: 0.9rem;
+    }
+    .meta-bar span { background: rgba(255,255,255,0.12); padding: 0.35rem 0.85rem; border-radius: 4px; }
+    .container { padding: 2rem 1.5rem 4rem; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    h2 {
+      color: var(--navy);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--accent);
+      display: inline-block;
+    }
+    h3 { color: var(--blue); font-size: 1.05rem; margin: 1.25rem 0 0.6rem; }
+    p, li { margin-bottom: 0.5rem; }
+    ul { padding-left: 1.25rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:nth-child(even) { background: #f8fafc; }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .badge-critical { background: #fee2e2; color: var(--critical); }
+    .badge-high { background: #ffedd5; color: var(--high); }
+    .badge-medium { background: #fef3c7; color: var(--medium); }
+    .badge-low { background: #dcfce7; color: var(--low); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .card-mini {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .card-mini h4 { color: var(--navy); margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .phase-timeline {
+      display: flex;
+      gap: 0;
+      margin: 1.25rem 0;
+      overflow-x: auto;
+    }
+    .phase {
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      padding: 1rem 0.5rem;
+      background: var(--navy);
+      color: #fff;
+      position: relative;
+      font-size: 0.85rem;
+    }
+    .phase:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-weight: bold;
+      z-index: 1;
+    }
+    .phase span { display: block; font-size: 0.7rem; opacity: 0.8; margin-top: 0.25rem; }
+    .end-state-box {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 2px solid #059669;
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-top: 1rem;
+    }
+    .end-state-box h3 { color: #065f46; margin-top: 0; }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 768px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.5rem; }
+    }
+    @media print {
+      body { background: #fff; }
+      section { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Bank Consulting Engagement — Scope of Work</h1>
+    <p class="subtitle">Collated final input document: comprehensive review of all bank aspects, identified issues, consulting scope, and defined target end state.</p>
+    <div class="meta-bar">
+      <span>Document: SOW-FINAL-v1.0</span>
+      <span>Status: Collated &amp; Approved for Engagement</span>
+      <span>Classification: Confidential</span>
+      <span>Date: July 2026</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 1. Executive Summary -->
+  <section id="executive-summary">
+    <h2>1. Executive Summary</h2>
+    <p>This scope of work defines a structured consulting engagement to conduct a holistic diagnostic of the bank across governance, operations, technology, risk, compliance, customer experience, and financial performance. The engagement will identify root causes of underperformance, prioritise remediation actions, and establish a measurable end-state blueprint for sustainable transformation.</p>
+    <div class="grid-3" style="margin-top:1rem;">
+      <div class="card-mini">
+        <h4>Engagement Objective</h4>
+        <p>Assess current-state maturity, surface systemic issues, and deliver an actionable transformation roadmap with defined KPIs.</p>
+      </div>
+      <div class="card-mini">
+        <h4>Duration</h4>
+        <p>16 weeks (diagnostic: 8 weeks; roadmap &amp; implementation planning: 8 weeks)</p>
+      </div>
+      <div class="card-mini">
+        <h4>Key Deliverables</h4>
+        <p>Diagnostic report, issue register, target operating model, technology roadmap, risk remediation plan, and KPI framework.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Engagement Scope -->
+  <section id="scope">
+    <h2>2. Consulting Scope — Review Domains</h2>
+    <p>The consulting team will review all material aspects of the bank using structured interviews, document analysis, process walkthroughs, data sampling, and benchmark comparisons against peer institutions and regulatory expectations.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Review Domain</th>
+          <th>Scope of Assessment</th>
+          <th>Key Stakeholders</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>Governance &amp; Board Effectiveness</strong></td>
+          <td>Board charter, committee structures, decision rights, management information packs, strategic planning cycle, shareholder alignment</td>
+          <td>Board, CEO, Company Secretary</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Risk Management (ERM)</strong></td>
+          <td>Three lines of defence, risk appetite framework, ICAAP/ILAAP, stress testing, risk culture, emerging risks</td>
+          <td>CRO, Risk Committees</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Regulatory Compliance</strong></td>
+          <td>Regulatory obligations mapping, compliance monitoring, breach management, regulatory change programme, conduct risk</td>
+          <td>CCO, Compliance teams</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>AML / CFT &amp; Financial Crime</strong></td>
+          <td>KYC/CDD, transaction monitoring, sanctions screening, SAR/STR processes, AML governance, training effectiveness</td>
+          <td>MLRO, Financial Crime unit</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>Credit Risk &amp; Lending</strong></td>
+          <td>Credit policy, underwriting standards, portfolio quality, provisioning (IFRS 9), collections, workout &amp; recovery</td>
+          <td>CRO, Head of Credit</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>Operational Risk &amp; Resilience</strong></td>
+          <td>OpRisk framework, incident management, BCP/DR, operational loss data, key controls, resilience testing</td>
+          <td>COO, OpRisk lead</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>Core Banking Operations</strong></td>
+          <td>Account servicing, loan servicing, reconciliation, exception handling, SLA adherence, straight-through processing rates</td>
+          <td>COO, Operations heads</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><strong>Payments &amp; Treasury</strong></td>
+          <td>Payment rails (RTGS, NEFT, IMPS, UPI), liquidity management, ALM, FX operations, nostro/vostro controls</td>
+          <td>CFO, Treasurer, Payments head</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><strong>Finance &amp; Reporting</strong></td>
+          <td>Financial close cycle, management accounts, regulatory returns, capital adequacy reporting, cost allocation</td>
+          <td>CFO, Finance Controller</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td><strong>Technology &amp; IT</strong></td>
+          <td>Core banking platform health, application landscape, technical debt, integration architecture, IT service management, change management</td>
+          <td>CIO, IT leadership</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td><strong>Cybersecurity &amp; Data Privacy</strong></td>
+          <td>Security posture, vulnerability management, identity &amp; access management, DLP, incident response, privacy compliance</td>
+          <td>CISO, DPO</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td><strong>Data &amp; Analytics</strong></td>
+          <td>Data governance, data quality, master data management, reporting architecture, analytics maturity, AI readiness</td>
+          <td>CDO, Data teams</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td><strong>Digital Channels &amp; CX</strong></td>
+          <td>Mobile/internet banking, onboarding journeys, NPS/CSAT, digital adoption, channel integration, accessibility</td>
+          <td>Head of Digital, CX lead</td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td><strong>Branch &amp; Distribution</strong></td>
+          <td>Branch network optimisation, sales productivity, cross-sell effectiveness, agent/broker channel governance</td>
+          <td>Head of Retail, Distribution</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td><strong>HR &amp; Organisation</strong></td>
+          <td>Organisational design, talent management, succession planning, compensation alignment, culture &amp; engagement</td>
+          <td>CHRO, HR leadership</td>
+        </tr>
+        <tr>
+          <td>16</td>
+          <td><strong>Vendor &amp; Third-Party Risk</strong></td>
+          <td>Vendor due diligence, contract management, SLA monitoring, concentration risk, outsourcing governance</td>
+          <td>Procurement, TPRM lead</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 3. Issues Register -->
+  <section id="issues">
+    <h2>3. Identified Issues Register (Collated)</h2>
+    <p>Issues below represent the consolidated findings from preliminary discovery, management interviews, and document review. Severity ratings guide prioritisation in the transformation roadmap.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Domain</th>
+          <th>Issue Description</th>
+          <th>Root Cause</th>
+          <th>Severity</th>
+          <th>Regulatory Impact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ISS-001</td>
+          <td>Governance</td>
+          <td>Board packs lack forward-looking risk indicators; decisions are reactive rather than strategic</td>
+          <td>MI framework not aligned to risk appetite; legacy reporting templates</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td>Moderate</td>
+        </tr>
+        <tr>
+          <td>ISS-002</td>
+          <td>Risk</td>
+          <td>Risk appetite statements exist but are not operationalised in business unit limits or product approvals</td>
+          <td>Weak cascade from board to front-line; siloed risk functions</td>
+          <td><span class="badge badge-critical">Critical</span></td>
+          <td>High</td>
+        </tr>
+        <tr>
+          <td>ISS-003</td>
+          <td>Compliance</td>
+          <td>Regulatory change management is ad hoc; obligation tracking is spreadsheet-based</td>
+          <td>No central regulatory inventory; under-resourced compliance function</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td>High</td>
+        </tr>
+        <tr>
+          <td>ISS-004</td>
+          <td>AML/CFT</td>
+          <td>Transaction monitoring alert backlog exceeds 90-day SLA; false positive rate above 95%</td>
+          <td>Legacy TM rules; insufficient analyst capacity; poor data quality</td>
+          <td><span class="badge badge-critical">Critical</span></td>
+          <td>Critical</td>
+        </tr>
+        <tr>
+          <td>ISS-005</td>
+          <td>Credit</td>
+          <td>NPA ratio trending above peer median; early warning indicators not triggering timely action</td>
+          <td>Delayed portfolio reviews; weak sector concentration monitoring</td>
+          <td><span class="badge badge-critical">Critical</span></td>
+          <td>High</td>
+        </tr>
+        <tr>
+          <td>ISS-006</td>
+          <td>Operations</td>
+          <td>Manual reconciliation processes cause 3–5 day settlement delays on 12% of transactions</td>
+          <td>Fragmented systems; no automated exception workflow</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td>Moderate</td>
+        </tr>
+        <tr>
+          <td>ISS-007</td>
+          <td>Technology</td>
+          <td>Core banking platform on unsupported version; patch cycle exceeds 180 days</td>
+          <td>Deferred upgrade investment; change freeze culture</td>
+          <td><span class="badge badge-critical">Critical</span></td>
+          <td>High</td>
+        </tr>
+        <tr>
+          <td>ISS-008</td>
+          <td>Cybersecurity</td>
+          <td>Privileged access reviews not performed quarterly; 8% of accounts lack MFA</td>
+          <td>IAM tooling gaps; manual provisioning processes</td>
+          <td><span class="badge badge-critical">Critical</span></td>
+          <td>High</td>
+        </tr>
+        <tr>
+          <td>ISS-009</td>
+          <td>Data</td>
+          <td>No single customer view; customer data duplicated across 6 source systems with 14% mismatch rate</td>
+          <td>Absence of MDM programme; siloed data ownership</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td>Moderate</td>
+        </tr>
+        <tr>
+          <td>ISS-010</td>
+          <td>Digital</td>
+          <td>Mobile app crash rate 2.1% (benchmark: &lt;0.5%); onboarding abandonment rate 38%</td>
+          <td>Technical debt in app layer; complex KYC steps not digitised</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td>Low</td>
+        </tr>
+        <tr>
+          <td>ISS-011</td>
+          <td>Finance</td>
+          <td>Month-end close takes 12 business days (target: ≤5); manual journal entries exceed 40%</td>
+          <td>Disconnected sub-ledgers; limited finance automation</td>
+          <td><span class="badge badge-medium">Medium</span></td>
+          <td>Moderate</td>
+        </tr>
+        <tr>
+          <td>ISS-012</td>
+          <td>HR</td>
+          <td>Key role vacancy rate 18% in risk and technology; succession plans cover only 30% of critical roles</td>
+          <td>Compensation below market; weak employer brand</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td>Moderate</td>
+        </tr>
+        <tr>
+          <td>ISS-013</td>
+          <td>Vendor</td>
+          <td>42% of critical vendors lack current due diligence; 3 vendors represent 60% of IT spend</td>
+          <td>Immature TPRM framework; legacy contracts without exit clauses</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td>High</td>
+        </tr>
+        <tr>
+          <td>ISS-014</td>
+          <td>Resilience</td>
+          <td>DR failover test last conducted 22 months ago; RTO targets not met in last test</td>
+          <td>Under-investment in DR infrastructure; untested runbooks</td>
+          <td><span class="badge badge-critical">Critical</span></td>
+          <td>High</td>
+        </tr>
+        <tr>
+          <td>ISS-015</td>
+          <td>Branch</td>
+          <td>Branch cost-to-income ratio 68% vs peer benchmark 52%; 25% of branches below profitability threshold</td>
+          <td>Sub-scale network; low digital migration incentives</td>
+          <td><span class="badge badge-medium">Medium</span></td>
+          <td>Low</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 4. Methodology -->
+  <section id="methodology">
+    <h2>4. Consulting Methodology &amp; Phases</h2>
+
+    <div class="phase-timeline">
+      <div class="phase">Phase 1: Mobilisation<span>Weeks 1–2</span></div>
+      <div class="phase">Phase 2: Diagnostic<span>Weeks 3–8</span></div>
+      <div class="phase">Phase 3: Design<span>Weeks 9–12</span></div>
+      <div class="phase">Phase 4: Roadmap<span>Weeks 13–16</span></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Phase 1 — Mobilisation</h3>
+        <ul>
+          <li>Steering committee establishment and governance charter</li>
+          <li>Data room setup and document request list issuance</li>
+          <li>Interview schedule with C-suite and domain leads</li>
+          <li>Benchmarking framework and maturity model calibration</li>
+        </ul>
+        <h3>Phase 2 — Diagnostic</h3>
+        <ul>
+          <li>Domain deep-dives across all 16 review areas</li>
+          <li>Process mapping, control testing, and data sampling</li>
+          <li>Issue validation workshops with business owners</li>
+          <li>Regulatory gap analysis against applicable frameworks</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Phase 3 — Target State Design</h3>
+        <ul>
+          <li>Target Operating Model (TOM) definition</li>
+          <li>Technology and data architecture blueprint</li>
+          <li>Risk and compliance remediation design</li>
+          <li>Organisation and capability gap analysis</li>
+        </ul>
+        <h3>Phase 4 — Roadmap &amp; Handover</h3>
+        <ul>
+          <li>Prioritised transformation roadmap (quick wins, medium, long-term)</li>
+          <li>Business case and investment sizing</li>
+          <li>KPI framework with baselines and 12/24/36-month targets</li>
+          <li>Implementation governance model and PMO setup guide</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Deliverables -->
+  <section id="deliverables">
+    <h2>5. Deliverables</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Deliverable</th>
+          <th>Description</th>
+          <th>Timing</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>D1</td><td>Diagnostic Report</td><td>Comprehensive current-state assessment with maturity scores per domain</td><td>Week 8</td></tr>
+        <tr><td>D2</td><td>Issue &amp; Risk Register</td><td>Prioritised register with owners, remediation actions, and target dates</td><td>Week 8</td></tr>
+        <tr><td>D3</td><td>Regulatory Gap Analysis</td><td>Mapping of gaps against Basel, local regulator, AML, and data privacy requirements</td><td>Week 9</td></tr>
+        <tr><td>D4</td><td>Target Operating Model</td><td>Future-state organisation, processes, governance, and decision rights</td><td>Week 11</td></tr>
+        <tr><td>D5</td><td>Technology Roadmap</td><td>Application rationalisation, core modernisation path, integration architecture</td><td>Week 12</td></tr>
+        <tr><td>D6</td><td>Transformation Roadmap</td><td>Phased initiative portfolio with dependencies, investment, and benefits</td><td>Week 14</td></tr>
+        <tr><td>D7</td><td>KPI &amp; Benefits Framework</td><td>Balanced scorecard with baselines, targets, and measurement cadence</td><td>Week 15</td></tr>
+        <tr><td>D8</td><td>Board Presentation</td><td>Executive summary for board approval of transformation programme</td><td>Week 16</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 6. Defined End State -->
+  <section id="end-state">
+    <h2>6. Defined End State (Target Vision)</h2>
+    <p>The consulting engagement will define and align stakeholders on the following end-state vision. Detailed KPIs and measurement framework are provided in the companion document: <em>Bank End State &amp; KPIs Post-Engagement</em>.</p>
+
+    <div class="end-state-box">
+      <h3>Target End State — Summary</h3>
+      <p>At the conclusion of the transformation programme (36 months post-engagement), the bank will operate as a <strong>digitally enabled, risk-resilient, and regulatorily compliant</strong> institution with:</p>
+      <ul>
+        <li><strong>Governance:</strong> Board and management operating on real-time risk-adjusted MI with proactive decision-making</li>
+        <li><strong>Risk &amp; Compliance:</strong> Fully operationalised risk appetite, zero critical regulatory findings, AML alert SLA &lt; 48 hours</li>
+        <li><strong>Operations:</strong> &gt;95% straight-through processing, automated reconciliation, &lt;1 day settlement exceptions</li>
+        <li><strong>Technology:</strong> Modernised core on supported platform, API-first architecture, quarterly patch compliance</li>
+        <li><strong>Security:</strong> Zero-trust IAM, 100% MFA coverage, quarterly DR tests meeting RTO/RPO targets</li>
+        <li><strong>Data:</strong> Golden source customer data, &lt;2% data quality exceptions, enterprise analytics platform</li>
+        <li><strong>Digital:</strong> &gt;70% active digital users, NPS &gt;+40, onboarding completion &gt;80%</li>
+        <li><strong>Financial:</strong> Cost-to-income &lt;50%, NPA ratio below peer median, ROE &gt;12%</li>
+        <li><strong>People:</strong> Critical role vacancy &lt;5%, succession coverage &gt;90%, employee engagement &gt;75%</li>
+      </ul>
+    </div>
+
+    <h3>Transformation Principles</h3>
+    <div class="grid-2">
+      <ul>
+        <li>Regulatory compliance is non-negotiable — no initiative compromises control integrity</li>
+        <li>Customer outcomes drive prioritisation — digital-first with inclusive access</li>
+        <li>Data is a strategic asset — single source of truth across the enterprise</li>
+      </ul>
+      <ul>
+        <li>Agile delivery with strong governance — iterative releases within risk guardrails</li>
+        <li>Capability building over dependency — knowledge transfer embedded in every phase</li>
+        <li>Measurable benefits — every initiative tied to KPI movement and business case</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Governance -->
+  <section id="governance">
+    <h2>7. Engagement Governance</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Forum</th>
+          <th>Frequency</th>
+          <th>Participants</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Steering Committee</td><td>Bi-weekly</td><td>CEO, C-suite sponsors, consulting partner</td><td>Strategic direction, blocker resolution, milestone approval</td></tr>
+        <tr><td>Working Group</td><td>Weekly</td><td>Domain leads, consulting workstream leads</td><td>Progress tracking, issue escalation, data requests</td></tr>
+        <tr><td>Board Update</td><td>Monthly</td><td>Board, CEO, engagement lead</td><td>Status report, emerging risks, key decisions required</td></tr>
+        <tr><td>Validation Workshops</td><td>Per phase</td><td>Business owners, SMEs, consultants</td><td>Findings validation, end-state alignment, roadmap buy-in</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Assumptions -->
+  <section id="assumptions">
+    <h2>8. Assumptions &amp; Dependencies</h2>
+    <ul>
+      <li>Bank provides timely access to personnel, systems, and documentation within 5 business days of request</li>
+      <li>A dedicated internal programme sponsor is assigned with authority to mobilise cross-functional teams</li>
+      <li>Regulatory bodies and external auditors may be referenced but are not within direct consulting scope</li>
+      <li>Implementation of the transformation roadmap is a separate engagement and not included in this SOW</li>
+      <li>All findings and recommendations are subject to validation workshops before finalisation</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  Bank Consulting Engagement — Scope of Work (Collated Final Input) &nbsp;|&nbsp; Confidential &nbsp;|&nbsp; SOW-FINAL-v1.0 &nbsp;|&nbsp; July 2026
+</footer>
+
+</body>
+</html>
